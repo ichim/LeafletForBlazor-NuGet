@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\dronefleet\\dronefleet\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|solutionrelative:dronefleet\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\dronefleet\\dronefleet\\input\\streampointgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|solutionrelative:dronefleet\\input\\streampointgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\dronefleet\\dronefleet\\input\\fleetsimulator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|solutionrelative:dronefleet\\input\\fleetsimulator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\dronefleet\\dronefleet\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2C46EF30-80B2-4107-83B6-F8361EF010F5}|DroneFleet\\DroneFleet.csproj|solutionrelative:dronefleet\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StreamPointGenerator.cs",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\Input\\StreamPointGenerator.cs",
+              "RelativeDocumentMoniker": "DroneFleet\\Input\\StreamPointGenerator.cs",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\Input\\StreamPointGenerator.cs",
+              "RelativeToolTip": "DroneFleet\\Input\\StreamPointGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:55:01.19Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FleetSimulator.cs",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\Input\\FleetSimulator.cs",
+              "RelativeDocumentMoniker": "DroneFleet\\Input\\FleetSimulator.cs",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\Input\\FleetSimulator.cs",
+              "RelativeToolTip": "DroneFleet\\Input\\FleetSimulator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:53:10.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Home.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "DroneFleet\\Pages\\Home.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\Pages\\Home.razor",
+              "RelativeToolTip": "DroneFleet\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T18:40:16.334Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\_Imports.razor",
+              "RelativeDocumentMoniker": "DroneFleet\\_Imports.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\DroneFleet\\DroneFleet\\_Imports.razor",
+              "RelativeToolTip": "DroneFleet\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T18:39:35.535Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+﻿@page "/"
+@inject NavigationManager NavigationManager
+
+@using LeafletForBlazor.MapComponents.Commands
+@using PerformantaAndLayerList.Input
+
+
+<Map @ref="map"
+     workingWithBootstrap="true"
+     loadParameters="@loadParameters"
+     height="calc(100vh)"
+     width="calc(100vw)"
+     OnAfterMapLoaded="@OnAfterMapLoaded">
+    <MapComponents>
+        <Toolbar height="32" left="46px" top="12px">
+            <button class="btn btn-primary" title="Start Simulation" onclick="@Start"> ▶️</button>
+            <button class="btn btn-primary" title="Stop Simulation" onclick="@Stop"> 🛑</button>
+        </Toolbar>
+        <Legend bottom="12px" left="12px" />
+    </MapComponents>
+</Map>
+
+@code {
+
+
+    Map? map = null;
+    FleetSimulator? simulator;
+
+    LoadParameters loadParameters = new LoadParameters()
+    {
+
+
+        location = new Location()                                               //Center of the Map View
+        {
+            latitude = 50.83112274500208,
+            longitude = 4.407353347319803
+        },
+
+        zoomLevel = 9,
+        mapControls = new MapControls()
+        {
+            layerList = new LayerList()
+            {
+                position = Position.bottomRight
+            }
+        }
+    };
+
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map;
+        var path = NavigationManager.Uri;
+
+
+        if (map?.Geometric?.Points != null)
+        {
+            map.Geometric.Points.ToleranceSlopeForClickSelection = 0.008;
+            map.Geometric.Points.settings = new LeafletForBlazor.techs.core.Geometry.Points.Settings() { animationSettings = new AnimationSettings() { delay = 1000 } };
+            map.Geometric.Points.isAnimationEnabled = true;
+            map.Geometric.Points.isFitExtentEnabled = false;
+
+           
+            PointIcon droneFlex = new PointIcon()
+            {
+                iconUrl = $"{path}/icons/Drone-Flex.png",
+                iconSize = new double[] { 28, 28 },
+                iconAnchor = new double[] { 14, 14 },
+                popupAnchor = new double[] { 0, -14 },
+                title = "Flex"
+            };
+            PointIcon droneAgricultural = new PointIcon()
+            {
+                iconUrl = $"{path}/icons/Drone-Agricultural.png",
+                iconSize = new double[] { 28, 28 },
+                iconAnchor = new double[] { 14, 14 },
+                popupAnchor = new double[] { 0, -14 },
+                title = "Agricultural"
+            };
+            PointIcon droneAttack = new PointIcon()
+            {
+                iconUrl = $"{path}/icons/Drone-Courier.png",
+                iconSize = new double[] { 28, 28 },
+                iconAnchor = new double[] { 14, 14 },
+                popupAnchor = new double[] { 0, -14 },
+                title = "Courier"
+            };
+            PointIcon droneSuper = new PointIcon()
+            {
+                iconUrl = $"{path}/icons/Drone--Supervisor.png",
+                iconSize = new double[] { 28, 28 },
+                iconAnchor = new double[] { 14, 14 },
+                popupAnchor = new double[] { 0, -14 },
+                title = "Supervisor"
+            };
+          
+            var generator = new StreamPointGenerator();
+            string[] types = { "Supervisor", "Flex", "Courier", "Agricultural" };
+          
+
+            var fleet = generator.Generate(
+                count: 1000,
+                xmin: 49.80112274500208, ymin: 2.007353347319803,
+                xmax: 52.00112274500208, ymax: 8.008353347319803,
+                types: types
+            );
+
+
+
+
+            //add fleet to map
+            await map.Geometric.Points.Add(fleet);
+
+            //set style for each type of drone  
+            await map.Geometric.Points.Appearance((item) => item.type == "Supervisor").SetStyle(droneSuper);
+            await map.Geometric.Points.Appearance((item) => item.type == "Flex").SetStyle(droneFlex);
+            await map.Geometric.Points.Appearance((item) => item.type == "Courier").SetStyle(droneAttack);
+            await map.Geometric.Points.Appearance((item) => item.type == "Agricultural").SetStyle(droneAgricultural);
+
+
+            // Initialize the simulator with the fleet and parameters
+            simulator = new FleetSimulator(
+                fleet: fleet,
+                pointsToUpdate: 100,          
+                averageSpeed: 80.0,        
+                updateInterval: TimeSpan.FromSeconds(1)
+            );
+
+            simulator.OnPositionUpdated += async (sender, updatedPoints) =>
+            {
+
+                await map.Geometric.Points.Update(updatedPoints);
+            };
+        }
+    }
+
+    private void Start()
+    {
+        simulator?.Start();
+    }
+    private void Stop()
+    {
+        simulator?.Stop();
+    }
+}
