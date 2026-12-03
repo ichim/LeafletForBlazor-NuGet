@@ -2,7 +2,7 @@
   "version": 3,
   "targets": {
     "net9.0": {
-      "LeafletForBlazor/4.2.0.4": {
+      "LeafletForBlazor/4.2.0.6": {
         "type": "package",
         "dependencies": {
           "Microsoft.AspNetCore.Components.Web": "9.0.11",
@@ -583,7 +583,7 @@
       }
     },
     "net9.0/browser-wasm": {
-      "LeafletForBlazor/4.2.0.4": {
+      "LeafletForBlazor/4.2.0.6": {
         "type": "package",
         "dependencies": {
           "Microsoft.AspNetCore.Components.Web": "9.0.11",
@@ -1165,10 +1165,10 @@
     }
   },
   "libraries": {
-    "LeafletForBlazor/4.2.0.4": {
-      "sha512": "jbbyubOGVRwILH/zbmmuaNq5kH/y84p7PmS9oJEcbcwBWDGGDL5lCHJu9pBrUdtRAa73qTcjfntBpDfSbeC5qQ==",
+    "LeafletForBlazor/4.2.0.6": {
+      "sha512": "/SyeEa+qfHdJEQwpJ9UD9gljVJTMHyq1Ai8gtcgCmsFUFemD4ilRmR3Uuj1VymJsVgm27dxykN2CC5zgsio45w==",
       "type": "package",
-      "path": "leafletforblazor/4.2.0.4",
+      "path": "leafletforblazor/4.2.0.6",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1182,7 +1182,7 @@
         "buildTransitive/LeafletForBlazor.props",
         "content/map_color.ico",
         "contentFiles/any/net9.0/map_color.ico",
-        "leafletforblazor.4.2.0.4.nupkg.sha512",
+        "leafletforblazor.4.2.0.6.nupkg.sha512",
         "leafletforblazor.nuspec",
         "lib/net9.0/LeafletForBlazor.dll",
         "map_color.png",
@@ -2281,7 +2281,7 @@
   },
   "projectFileDependencyGroups": {
     "net9.0": [
-      "LeafletForBlazor >= 4.2.0.4",
+      "LeafletForBlazor >= 4.2.0.6",
       "Microsoft.AspNetCore.Components.WebAssembly >= 9.0.11",
       "Microsoft.AspNetCore.Components.WebAssembly.DevServer >= 9.0.11",
       "Microsoft.NET.ILLink.Tasks >= 9.0.11",
@@ -2341,7 +2341,7 @@
         "dependencies": {
           "LeafletForBlazor": {
             "target": "Package",
-            "version": "[4.2.0.4, )"
+            "version": "[4.2.0.6, )"
           },
           "Microsoft.AspNetCore.Components.WebAssembly": {
             "target": "Package",
