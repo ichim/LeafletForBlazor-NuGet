@@ -354,7 +354,7 @@ The Map component provides the MapComponents slot, allowing you to extend the Le
 
 # 📈 Performance
 
-In the repo, you will find a [set of applications](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Performance/DroneFleet#performance) that you can use to check the performance of the NuGet package.
+In the repo, you will find a [VS Project(s)](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Performance/DroneFleet#performance) that you can use to check the performance of the NuGet package.
  _____________
 
 
