@@ -352,7 +352,9 @@ The Map component provides the MapComponents slot, allowing you to extend the Le
 | The [Toolbar](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Components/Toolbar#toolbar) it is a map component that allows for expansion with various buttons and even tools.  | ![Toolbar](https://raw.githubusercontent.com/ichim/LeafletForBlazor-nuget/main/docs/images/Toolbar.png) |
 | A [Toggle](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/WASM/Components/Toolbar/ToolbarItems/README.md#toggle) is a check/uncheck component that can be hosted in a toolbar.  | ![Toggle](https://raw.githubusercontent.com/ichim/LeafletForBlazor-nuget/main/docs/images/ToolbarButtons.png) |
 
+# 📈 Performance
 
+In the repo, you will find a [set of applications](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Performance/DroneFleet#performance) that you can use to check the performance of the NuGet package.
  _____________
 
 
