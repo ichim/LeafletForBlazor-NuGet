@@ -1,0 +1,104 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\charts\\charts\\input\\data\\appearance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|solutionrelative:charts\\input\\data\\appearance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\charts\\charts\\input\\streampointgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|solutionrelative:charts\\input\\streampointgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\charts\\charts\\input\\fleetsimulator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|solutionrelative:charts\\input\\fleetsimulator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\charts\\charts\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|solutionrelative:charts\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\charts\\charts\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}|Charts\\Charts.csproj|solutionrelative:charts\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FleetSimulator.cs",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Input\\FleetSimulator.cs",
+              "RelativeDocumentMoniker": "Charts\\Input\\FleetSimulator.cs",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Input\\FleetSimulator.cs",
+              "RelativeToolTip": "Charts\\Input\\FleetSimulator.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAzwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T07:45:26.38Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appearance.cs",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Input\\data\\appearance.cs",
+              "RelativeDocumentMoniker": "Charts\\Input\\data\\appearance.cs",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Input\\data\\appearance.cs",
+              "RelativeToolTip": "Charts\\Input\\data\\appearance.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAAwHcAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T17:47:12.457Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StreamPointGenerator.cs",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Input\\StreamPointGenerator.cs",
+              "RelativeDocumentMoniker": "Charts\\Input\\StreamPointGenerator.cs",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Input\\StreamPointGenerator.cs",
+              "RelativeToolTip": "Charts\\Input\\StreamPointGenerator.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAIA4wDIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T17:00:13.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Home.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Charts\\Pages\\Home.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\Pages\\Home.razor",
+              "RelativeToolTip": "Charts\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-15T16:51:24.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\_Imports.razor",
+              "RelativeDocumentMoniker": "Charts\\_Imports.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\Charts\\Charts\\_Imports.razor",
+              "RelativeToolTip": "Charts\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-15T16:51:07.53Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

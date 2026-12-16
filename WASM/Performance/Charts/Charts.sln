@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Charts", "Charts\Charts.csproj", "{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0BFC70E-8B06-47D3-B27C-6E7FD12372BA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2360C6CC-05B5-442B-B089-9CC1ECAA4001}
+	EndGlobalSection
+EndGlobal

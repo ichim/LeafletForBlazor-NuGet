@@ -1,0 +1,81 @@
+﻿@page "/"
+
+
+@using LeafletForBlazor.techs.core.Appearance
+@using LeafletForBlazor.MapComponents
+@using LeafletForBlazor.MapComponents.Commands
+@using PerformanceSigmaDrone.Input.data
+@using PerformantaAndLayerList.Input
+
+
+<Map @ref="map"
+     workingWithBootstrap="true"
+     loadParameters="@loadParameters"
+     height="calc(100vh)"
+     width="calc(100vw)"
+     OnAfterMapLoaded="@OnAfterMapLoaded">
+</Map>
+
+@code {
+
+
+    Map? map = null;
+
+    LoadParameters loadParameters = new LoadParameters()
+    {
+
+
+        location = new Location()                                               //Center of the Map View
+        {
+            latitude = 50.83112274500208,
+            longitude = 4.407353347319803
+        },
+
+        zoomLevel = 8
+    };
+
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map;
+
+        if (map?.Geometric?.Points != null)
+        {
+            var generator = new StreamPointGenerator();
+           string[] types = { "Agricultural", "Courier", "Supervisor", "Parties" };
+
+            var puncte = generator.Generate(
+                count: 100,
+                xmin: 49.80112274500208, ymin: 2.007353347319803,
+                xmax: 52.00112274500208, ymax: 8.008353347319803,
+                types: types
+            );
+
+           
+           
+            
+
+
+            await map.Geometric.Points.Add(puncte);
+
+             await map.Geometric.Points.Appearance((e) => e.type == "Agricultural").SetStyle(new Appearances().agriculturalDrone);
+             await map.Geometric.Points.Appearance((e) => e.type == "Courier").SetStyle(new Appearances().courierDrone);
+            await map.Geometric.Points.Appearance((e) => e.type == "Supervisor").SetStyle(new Appearances().quartersCharts);
+            await map.Geometric.Points.Appearance((e) => e.type == "Parties").SetStyle(new Appearances().pieChart);
+            var simulator = new FleetSimulator(
+                fleet: puncte,
+                pointsToUpdate: 99,         
+                averageSpeed: 80.0,      
+                updateInterval: TimeSpan.FromSeconds(1)
+            );
+
+            simulator.OnPositionUpdated += async (sender, updatedPoints) =>
+            {
+
+                await map.Geometric.Points.Update(updatedPoints);
+            };
+
+            simulator.Start();
+        }
+    }
+
+}
