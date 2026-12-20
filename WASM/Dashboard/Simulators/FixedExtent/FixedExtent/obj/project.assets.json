@@ -2,7 +2,7 @@
   "version": 3,
   "targets": {
     "net9.0": {
-      "LeafletForBlazor/4.2.0.8": {
+      "LeafletForBlazor/4.2.0.84": {
         "type": "package",
         "dependencies": {
           "Microsoft.AspNetCore.Components.Web": "9.0.11",
@@ -583,7 +583,7 @@
       }
     },
     "net9.0/browser-wasm": {
-      "LeafletForBlazor/4.2.0.8": {
+      "LeafletForBlazor/4.2.0.84": {
         "type": "package",
         "dependencies": {
           "Microsoft.AspNetCore.Components.Web": "9.0.11",
@@ -1165,10 +1165,10 @@
     }
   },
   "libraries": {
-    "LeafletForBlazor/4.2.0.8": {
-      "sha512": "Y1iIo/msgyDXtXmshLmN38VszqlrF+h+6L3Fk0D6GsfKop14YaCBBh05pM0nCPb54fdQbVJqgu5WZgvV2SMfCg==",
+    "LeafletForBlazor/4.2.0.84": {
+      "sha512": "BgneSXOxXeBYyniyfYfJXpnWiPkm0hb+nZc0it2mBgWOZnyvl6Pf0YuycvBLutq2NkT2hpWlX9d+S176mZKgtg==",
       "type": "package",
-      "path": "leafletforblazor/4.2.0.8",
+      "path": "leafletforblazor/4.2.0.84",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1182,7 +1182,7 @@
         "buildTransitive/LeafletForBlazor.props",
         "content/map_color.ico",
         "contentFiles/any/net9.0/map_color.ico",
-        "leafletforblazor.4.2.0.8.nupkg.sha512",
+        "leafletforblazor.4.2.0.84.nupkg.sha512",
         "leafletforblazor.nuspec",
         "lib/net9.0/LeafletForBlazor.dll",
         "map_color.png",
@@ -2281,7 +2281,7 @@
   },
   "projectFileDependencyGroups": {
     "net9.0": [
-      "LeafletForBlazor >= 4.2.0.8",
+      "LeafletForBlazor >= 4.2.0.84",
       "Microsoft.AspNetCore.Components.WebAssembly >= 9.0.11",
       "Microsoft.AspNetCore.Components.WebAssembly.DevServer >= 9.0.11",
       "Microsoft.NET.ILLink.Tasks >= 9.0.11",
@@ -2341,7 +2341,7 @@
         "dependencies": {
           "LeafletForBlazor": {
             "target": "Package",
-            "version": "[4.2.0.8, )"
+            "version": "[4.2.0.84, )"
           },
           "Microsoft.AspNetCore.Components.WebAssembly": {
             "target": "Package",
