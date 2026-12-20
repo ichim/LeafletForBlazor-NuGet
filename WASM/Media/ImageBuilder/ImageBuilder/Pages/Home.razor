@@ -1,0 +1,31 @@
+﻿@page "/"
+
+<Map
+     workingWithBootstrap="true"
+     loadParameters="@loadParameters"
+     height="calc(100vh)"
+     width="calc(100vw)"
+     OnAfterMapLoaded="@OnAfterMapLoaded">
+    
+</Map>
+
+@code{
+    LoadParameters loadParameters = new LoadParameters()
+    {
+
+
+        location = new Location()                                               //Center of the Map View
+        {
+            latitude = 44.43988071776345, 
+            longitude = 26.105621333517153
+        },
+        zoomLevel = 12
+    };
+
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.ImageBuilder("http://localhost:5281/bucuresti.jpg").Within(44.48508643958794, 26.022136473403073, 44.37271599716309, 26.181915011352785).WithKey(10).AddAsync();
+        //await map!.Media.Remove(key, LeafletForBlazor.techs.core.Media.MediaType.Image);
+    }
+}

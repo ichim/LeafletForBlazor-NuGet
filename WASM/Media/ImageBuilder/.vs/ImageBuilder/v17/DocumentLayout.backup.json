@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{67766594-DCA8-4272-BDE1-8D0D808884B9}|ImageBuilder\\ImageBuilder.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\imagebuilder\\imagebuilder\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{67766594-DCA8-4272-BDE1-8D0D808884B9}|ImageBuilder\\ImageBuilder.csproj|solutionrelative:imagebuilder\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67766594-DCA8-4272-BDE1-8D0D808884B9}|ImageBuilder\\ImageBuilder.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\imagebuilder\\imagebuilder\\wwwroot\\bucuresti.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{67766594-DCA8-4272-BDE1-8D0D808884B9}|ImageBuilder\\ImageBuilder.csproj|solutionrelative:imagebuilder\\wwwroot\\bucuresti.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67766594-DCA8-4272-BDE1-8D0D808884B9}|ImageBuilder\\ImageBuilder.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\imagebuilder\\imagebuilder\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{67766594-DCA8-4272-BDE1-8D0D808884B9}|ImageBuilder\\ImageBuilder.csproj|solutionrelative:imagebuilder\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "bucuresti.jpg - Bitmap [1512x2008, 24 bit, JPG]",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\ImageBuilder\\wwwroot\\bucuresti.jpg",
+              "RelativeDocumentMoniker": "ImageBuilder\\wwwroot\\bucuresti.jpg",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\ImageBuilder\\wwwroot\\bucuresti.jpg - Bitmap [1512x2008, 24 bit, JPG]",
+              "RelativeToolTip": "ImageBuilder\\wwwroot\\bucuresti.jpg - Bitmap [1512x2008, 24 bit, JPG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-12-20T16:40:54.078Z",
+              "EditorCaption": " - Bitmap [1512x2008, 24 bit, JPG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Home.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\ImageBuilder\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "ImageBuilder\\Pages\\Home.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\ImageBuilder\\Pages\\Home.razor",
+              "RelativeToolTip": "ImageBuilder\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAACqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T16:38:08.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\ImageBuilder\\_Imports.razor",
+              "RelativeDocumentMoniker": "ImageBuilder\\_Imports.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\ImageBuilder\\ImageBuilder\\_Imports.razor",
+              "RelativeToolTip": "ImageBuilder\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T16:38:00.912Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
