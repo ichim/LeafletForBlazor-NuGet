@@ -1,2 +1,40 @@
 # Media
 
+##  Adding an image to the current map extent
+
+Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load an image from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the image is automatically placed within the map's current viewport extent. Each successful call returns a unique integer key, automatically incremented with every added media element.
+
+```C#
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.ImageBuilder("http://....jpg").AddAsync(); //The image will be included within the current extent of the map.
+        //key is incremented with each AddAsync
+    }
+```
+
+##  Adding an image within explicit geographic bounds
+
+Same event handler and map retrieval pattern as above, but here the image is constrained to a specific geographic bounding box through the **Within(...)** method. The four arguments define the bounding rectangle as latitude/longitude pairs (southwest corner followed by northeast corner), and the image is rendered within that extent instead of the visible viewport. The returned key behaves identically: it auto-increments with each **AddAsync()** call.
+
+```C#
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.ImageBuilder("http://....jpg").Within(44.48508643958794, 26.022136473403073, 44.37271599716309, 26.181915011352785).AddAsync(); 
+         //key is incremented with each AddAsync
+    }
+```
+
+## Adding an image with a user-defined key
+
+This variant overrides the default auto-increment behavior by calling **WithKey(10)** before **AddAsync()**, explicitly assigning the value 10 as the identifier for the added image. The method still returns the key, but rather than generating a sequential value, it returns the custom key specified in the builder chain.
+
+```C#
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.ImageBuilder("http://....jpg").WithKey(10).AddAsync(); 
+         //key will be 10
+    }
+```
