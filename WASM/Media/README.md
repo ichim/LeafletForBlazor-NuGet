@@ -38,3 +38,16 @@ This variant overrides the default auto-increment behavior by calling **WithKey(
          //key will be 10
     }
 ```
+
+## Removing media by key and type
+
+Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting args.sender. It then calls the asynchronous **Media.Remove** method, passing an explicit media key (10) together with the **MediaType.Image** enumeration value. This removes the previously added image identified by that key from the map, targeting only media of the image type. The key must match the one returned (or assigned) when the media was added via the builder API.
+
+```C#
+  private async Task OnAfterMapLoaded(MapEventArgs args)
+  {
+      var map = args.sender as Map; 
+	  int key = 10;
+      await map!.Media.Remove(key, LeafletForBlazor.techs.core.Media.MediaType.Image);
+  }
+```
