@@ -295,6 +295,14 @@ The `content` parameter of the Tooltip element (Files and Objects JSON "appearan
 
 [more about Tooltips and Template Literals](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Files/TooltipsAndTemplateLiterals#map-tooltip-and-template-literals)
 
+## 5. Working with Media
+
+Media is a Map class that allows you to add media files to the map.
+
+```C#
+await map!.Media.ImageBuilder("http://....jpg").AddAsync();
+```
+[more about Media](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Media#media)
 
 # 📊 Dashboard
 
