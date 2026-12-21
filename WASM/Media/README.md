@@ -51,3 +51,5 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
       await map!.Media.Remove(key, LeafletForBlazor.techs.core.Media.MediaType.Image);
   }
 ```
+
+<img width="3282" height="1850" alt="image" src="https://github.com/user-attachments/assets/49820b76-044f-4223-b7d5-1d9947b8aa9e" />
