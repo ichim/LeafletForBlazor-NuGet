@@ -1,7 +1,5 @@
 # Media
 
-# Media
-
 ##  Adding an image to the current map extent
 
 Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load an image from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the image is automatically placed within the map's current viewport extent. Each successful call returns a unique integer key, automatically incremented with every added media element.
