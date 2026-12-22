@@ -1,0 +1,40 @@
+﻿@page "/"
+
+
+<Map
+     workingWithBootstrap="true"
+     loadParameters="@loadParameters"
+     height="calc(100vh)"
+     width="calc(100vw)"
+     OnAfterMapLoaded="@OnAfterMapLoaded">
+</Map>
+
+@code {
+    LoadParameters loadParameters = new LoadParameters()
+    {
+
+
+        location = new Location()                                               //Center of the Map View
+        {
+            latitude = 22, 
+            longitude = -115
+        },
+
+        zoomLevel = 5,
+        
+    };
+
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map;
+     
+
+        int key = await map!.Media.VideoBuilder("https://labs.mapbox.com/bites/00188/patricia_nasa.mp4").Within(32, -130, 13, -100).WithKey(10).Settings(new LeafletForBlazor.techs.core.Media.VideoSettings() { opacity = 0.4, interactive = true, autoplay = true, muted = true, playsInline= true }).AddAsync();
+       // await map!.Media.Remove(key, LeafletForBlazor.techs.core.Media.MediaType.Video);
+
+        System.Console.WriteLine($"video key {key}");
+       
+        }
+    }
+
+}

@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\MAUI\\VideoBuilder\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A47E2E66-C208-4851-A846-4429F5780AA7}|VideoBuilder\\VideoBuilder.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\maui\\videobuilder\\videobuilder\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A47E2E66-C208-4851-A846-4429F5780AA7}|VideoBuilder\\VideoBuilder.csproj|solutionrelative:videobuilder\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A47E2E66-C208-4851-A846-4429F5780AA7}|VideoBuilder\\VideoBuilder.csproj|d:\\instruitre\\nugets\\(nuget dev)\\leafletforblazor\\devs\\20261002\\maui\\videobuilder\\videobuilder\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A47E2E66-C208-4851-A846-4429F5780AA7}|VideoBuilder\\VideoBuilder.csproj|solutionrelative:videobuilder\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\MAUI\\VideoBuilder\\VideoBuilder\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "VideoBuilder\\Components\\_Imports.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\MAUI\\VideoBuilder\\VideoBuilder\\Components\\_Imports.razor*",
+              "RelativeToolTip": "VideoBuilder\\Components\\_Imports.razor*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-22T17:21:42.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Home.razor",
+              "DocumentMoniker": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\MAUI\\VideoBuilder\\VideoBuilder\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "VideoBuilder\\Components\\Pages\\Home.razor",
+              "ToolTip": "D:\\instruitre\\nugets\\(NuGet dev)\\LeafletForBlazor\\devs\\20261002\\MAUI\\VideoBuilder\\VideoBuilder\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "VideoBuilder\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAcwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-22T17:21:30.996Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
