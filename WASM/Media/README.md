@@ -2,7 +2,7 @@
 
 ## ImageBuilder
 
-###  Adding an image to the current map extent
+###  Adding an image to the current map bounds
 
 Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load an image from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the image is automatically placed within the map's current viewport extent. Each successful call returns a unique integer key, automatically incremented with every added media element.
 
@@ -10,7 +10,7 @@ Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from t
     private async Task OnAfterMapLoaded(MapEventArgs args)
     {
         var map = args.sender as Map; 
-        int key = await map!.Media.ImageBuilder("http://....jpg").AddAsync(); //The image will be included within the current extent of the map.
+        int key = await map!.Media.ImageBuilder("http://....jpg").AddAsync(); //The image will be included within the current bounds of the map.
         //key is incremented with each AddAsync
     }
 ```
