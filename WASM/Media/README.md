@@ -92,7 +92,7 @@ This variant overrides the default auto-increment behavior by calling **WithKey(
     private async Task OnAfterMapLoaded(MapEventArgs args)
     {
         var map = args.sender as Map; 
-        int key = await map!.Media.VideoBuilder("http://....jpg").WithKey(10).AddAsync(); 
+        int key = await map!.Media.VideoBuilder("http://....mp4").WithKey(10).AddAsync(); 
          //key will be 10
     }
 ```
