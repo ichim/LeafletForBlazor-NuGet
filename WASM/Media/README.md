@@ -109,3 +109,4 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
       await map!.Media.Remove(key, LeafletForBlazor.techs.core.Media.MediaType.Video);
   }
 ```
+![VideoBuilder](https://raw.githubusercontent.com/ichim/LeafletForBlazor-nuget/main/docs/gifs/VideoBuilder.gif)
