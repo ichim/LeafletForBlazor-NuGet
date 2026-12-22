@@ -4,7 +4,7 @@
 
 ###  Adding an image to the current map bounds
 
-Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load an image from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the image is automatically placed within the map's current viewport extent. Each successful call returns a unique integer key, automatically incremented with every added media element.
+Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load an image from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the image is automatically placed within the map's current viewport bounds. Each successful call returns a unique integer key, automatically incremented with every added media element.
 
 ```C#
     private async Task OnAfterMapLoaded(MapEventArgs args)
@@ -58,4 +58,54 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
 
 ## VideoBuilder
 
+###  Adding a video to the current map bounds
 
+Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load a video from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the video is automatically placed within the map's current viewport bounds. Each successful call returns a unique integer key, automatically incremented with every added media element.
+
+```C#
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.VideoBuilder("http://....mp4").AddAsync(); //The video will be included within the current bounds of the map.
+        //key is incremented with each AddAsync
+    }
+```
+
+###  Adding a vidor within explicit geographic bounds
+
+Same event handler and map retrieval pattern as above, but here the video is constrained to a specific geographic bounding box through the **Within(...)** method. The four arguments define the bounding rectangle as latitude/longitude pairs (southwest corner followed by northeast corner), and the video is rendered within that extent instead of the visible viewport. The returned key behaves identically: it auto-increments with each **AddAsync()** call.
+
+```C#
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.VideoBuilder("http://....mp4").Within(44.48508643958794, 26.022136473403073, 44.37271599716309, 26.181915011352785).AddAsync(); 
+         //key is incremented with each AddAsync
+    }
+```
+
+### Adding a video with a user-defined key
+
+This variant overrides the default auto-increment behavior by calling **WithKey(10)** before **AddAsync()**, explicitly assigning the value 10 as the identifier for the added video. The method still returns the key, but rather than generating a sequential value, it returns the custom key specified in the builder chain.
+
+```C#
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        var map = args.sender as Map; 
+        int key = await map!.Media.VideoBuilder("http://....jpg").WithKey(10).AddAsync(); 
+         //key will be 10
+    }
+```
+
+### Removing media by key and type
+
+Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting args.sender. It then calls the asynchronous **Media.Remove** method, passing an explicit media key (10) together with the **MediaType.Image** enumeration value. This removes the previously added video identified by that key from the map, targeting only media of the video type. The key must match the one returned (or assigned) when the media was added via the builder API.
+
+```C#
+  private async Task OnAfterMapLoaded(MapEventArgs args)
+  {
+      var map = args.sender as Map; 
+	  int key = 10;
+      await map!.Media.Remove(key, LeafletForBlazor.techs.core.Media.MediaType.Video);
+  }
+```
