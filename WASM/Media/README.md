@@ -1,6 +1,8 @@
 # Media
 
-##  Adding an image to the current map extent
+## ImageBuilder
+
+###  Adding an image to the current map extent
 
 Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from the event arguments via a cast (args.sender as Map). It then uses the fluent **Media.ImageBuilder** API to load an image from the specified URL and add it to the map with **AddAsync()**. Since no explicit geographic bounds are provided, the image is automatically placed within the map's current viewport extent. Each successful call returns a unique integer key, automatically incremented with every added media element.
 
@@ -13,7 +15,7 @@ Handles the **OnAfterMapLoaded** event and retrieves the **Map** instance from t
     }
 ```
 
-##  Adding an image within explicit geographic bounds
+###  Adding an image within explicit geographic bounds
 
 Same event handler and map retrieval pattern as above, but here the image is constrained to a specific geographic bounding box through the **Within(...)** method. The four arguments define the bounding rectangle as latitude/longitude pairs (southwest corner followed by northeast corner), and the image is rendered within that extent instead of the visible viewport. The returned key behaves identically: it auto-increments with each **AddAsync()** call.
 
@@ -26,7 +28,7 @@ Same event handler and map retrieval pattern as above, but here the image is con
     }
 ```
 
-## Adding an image with a user-defined key
+### Adding an image with a user-defined key
 
 This variant overrides the default auto-increment behavior by calling **WithKey(10)** before **AddAsync()**, explicitly assigning the value 10 as the identifier for the added image. The method still returns the key, but rather than generating a sequential value, it returns the custom key specified in the builder chain.
 
@@ -39,7 +41,7 @@ This variant overrides the default auto-increment behavior by calling **WithKey(
     }
 ```
 
-## Removing media by key and type
+### Removing media by key and type
 
 Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting args.sender. It then calls the asynchronous **Media.Remove** method, passing an explicit media key (10) together with the **MediaType.Image** enumeration value. This removes the previously added image identified by that key from the map, targeting only media of the image type. The key must match the one returned (or assigned) when the media was added via the builder API.
 
@@ -53,3 +55,7 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
 ```
 
 <img width="3282" height="1850" alt="image" src="https://github.com/user-attachments/assets/49820b76-044f-4223-b7d5-1d9947b8aa9e" />
+
+## VideoBuilder
+
+
