@@ -75,6 +75,8 @@ You can perform the following configurations for ImageBuilder:
 
 #### _Default values_
 
+If you wish to keep the default values ​​of ImageBuilder, do not call the Settings() method.
+
 #### _Override the default values_
 
 
@@ -154,6 +156,8 @@ You can perform the following configurations for VideoBuilder:
 | `pane`                | `MapPane` | `MapPane.overlayPane`  | The DOM pane in which the overlay is rendered. Available options: `tilePane`, `overlayPane`, `shadowPane`, `markerPane`, `tooltipPane`, `popupPane`. |
 
 #### _Default values_
+
+If you wish to keep the default values ​​of ImageBuilder, do not call the Settings() method.
 
 #### _Override the default values_
 
