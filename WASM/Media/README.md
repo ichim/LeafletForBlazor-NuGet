@@ -146,14 +146,14 @@ You can perform the following configurations for VideoBuilder:
 | `muted`               | `bool`    | `true`                 | Mute the video by default. Typically required so `autoplay` works under most browser policies.                                                       |
 | `playsInline`         | `bool`    | `true`                 | Play the video inline (embedded in the page) instead of opening the native fullscreen player on mobile devices.                                      |
 | `opacity`             | `double`  | `0.85`                 | Opacity of the overlay video (`0` = fully transparent, `1` = fully opaque).                                                                          |
-| `alt`                 | `string`  | `"Descriere video"`    | Alternative text for the video, used for accessibility (e.g., screen readers).                                                                       |
+| `alt`                 | `string`  |   | Alternative text for the video, used for accessibility (e.g., screen readers).                                                                       |
 | `crossOrigin`         | `bool`    | `true`                 | Enables cross-origin loading of the video content. Required to avoid tainting the canvas, which would block manipulation.                            |
-| `zIndex`              | `int`     | `1`                    | Stacking order of the overlay among other map elements.                                                                                              |
+| `zIndex`              | `int`     |                  | Stacking order of the overlay among other map elements.                                                                                              |
 | `className`           | `string`  | `"custom-overlay"`     | Custom CSS class(es) applied to the overlay's `<video>` element.                                                                                     |
 | `interactive`         | `bool`    | `true`                 | Determines whether the overlay responds to mouse and touch events.                                                                                   |
 | `bubblingMouseEvents` | `bool`    | `true`                 | Determines whether mouse events originating on the overlay propagate up to the map (`L.Map`).                                                        |
-| `attribution`         | `string`  | `"&copy; Sursa video"` | Attribution text displayed in the attribution control (map corner).                                                                                  |
-| `pane`                | `MapPane` | `MapPane.overlayPane`  | The DOM pane in which the overlay is rendered. Available options: `tilePane`, `overlayPane`, `shadowPane`, `markerPane`, `tooltipPane`, `popupPane`. |
+| `attribution`         | `string`  |  | Attribution text displayed in the attribution control (map corner).                                                                                  |
+| `pane`                | `MapPane` | `overlayPane`  | The DOM pane in which the overlay is rendered. Available options: `tilePane`, `overlayPane`, `shadowPane`, `markerPane`, `tooltipPane`, `popupPane`. |
 
 #### _Default values_
 
