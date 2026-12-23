@@ -56,6 +56,26 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
 
 <img width="3282" height="1850" alt="image" src="https://github.com/user-attachments/assets/49820b76-044f-4223-b7d5-1d9947b8aa9e" />
 
+### Settings
+
+| Property              | Type      | Default                   | Description                                                                                                                                          |
+| --------------------- | --------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opacity`             | `double`  | `0.85`                    | Opacity of the overlay image (`0` = fully transparent, `1` = fully opaque).                                                                          |
+| `alt`                 | `string`  | `"Descriere imagine"`     | Alternative text for the image, used for accessibility (e.g., screen readers).                                                                       |
+| `crossOrigin`         | `bool`    | `true`                    | Enables cross-origin loading of the image. Required to avoid tainting the canvas, which would block manipulation.                                    |
+| `errorOverlayUrl`     | `string`  | `""`                      | URL of a fallback image displayed when the main image fails to load.                                                                                 |
+| `zIndex`              | `int`     | `1`                       | Stacking order of the overlay among other map elements.                                                                                              |
+| `className`           | `string`  | `"custom-overlay"`        | Custom CSS class(es) applied to the overlay's `<img>` element.                                                                                       |
+| `interactive`         | `bool`    | `true`                    | Determines whether the overlay responds to mouse and touch events.                                                                                   |
+| `bubblingMouseEvents` | `bool`    | `true`                    | Determines whether mouse events originating on the overlay propagate up to the map (`L.Map`).                                                        |
+| `attribution`         | `string`  | `"&copy; Sursa imaginii"` | Attribution text displayed in the attribution control (map corner).                                                                                  |
+| `pane`                | `MapPane` | `MapPane.overlayPane`     | The DOM pane in which the overlay is rendered. Available options: `tilePane`, `overlayPane`, `shadowPane`, `markerPane`, `tooltipPane`, `popupPane`. |
+
+#### _Default values_
+
+#### _Override the default values_
+
+
 ## VideoBuilder
 
 ###  Adding a video to the current map bounds
@@ -110,3 +130,10 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
   }
 ```
 ![VideoBuilder](https://raw.githubusercontent.com/ichim/LeafletForBlazor-nuget/main/docs/gifs/VideoBuilder.gif)
+
+### Settings
+
+#### _Default values_
+
+#### _Override the default values_
+
