@@ -58,6 +58,8 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
 
 ### Settings
 
+You can perform the following configurations for ImageBuilder:
+
 | Property              | Type      | Default                   | Description                                                                                                                                          |
 | --------------------- | --------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `opacity`             | `double`  | `0.85`                    | Opacity of the overlay image (`0` = fully transparent, `1` = fully opaque).                                                                          |
@@ -132,6 +134,8 @@ Handles the **OnAfterMapLoaded** event and retrieves the Map instance by casting
 ![VideoBuilder](https://raw.githubusercontent.com/ichim/LeafletForBlazor-nuget/main/docs/gifs/VideoBuilder.gif)
 
 ### Settings
+
+You can perform the following configurations for VideoBuilder:
 
 | Property              | Type      | Default                | Description                                                                                                                                          |
 | --------------------- | --------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
