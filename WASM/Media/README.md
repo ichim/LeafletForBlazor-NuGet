@@ -1,5 +1,11 @@
 # Media
 
+1. [ImageBuilder](#imagebuilder)
+1. [VideoBuilder](#videobuilder)
+1. [SvgBuilder](#svgbuilder)
+
+
+
 ## ImageBuilder
 
 ###  Adding an image to the current map bounds
