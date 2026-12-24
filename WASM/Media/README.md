@@ -85,6 +85,10 @@ If you wish to keep the default values ​​of ImageBuilder, do not call the Se
 
 #### _Override the default values_
 
+```C#
+var imgSettings = new LeafletForBlazor.techs.core.Media.ImageSettings() { opacity = 0.4, pane = MapPane.tooltipPane };
+int key = await map!.Media.ImageBuilder("https://....jpg").Settings(imgSettings).AddAsync();
+```
 
 ## VideoBuilder
 
@@ -166,6 +170,11 @@ You can perform the following configurations for VideoBuilder:
 If you wish to keep the default values ​​of ImageBuilder, do not call the Settings() method.
 
 #### _Override the default values_
+
+```C#
+var videoSettings = new LeafletForBlazor.techs.core.Media.VideoSettings() { opacity = 0.4, pane = MapPane.tooltipPane };
+int key = await map!.Media.ImageBuilder("https://....mp4").Settings(videoSettings).AddAsync();
+```
 
 ## SvgBuilder
 
