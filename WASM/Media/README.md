@@ -169,4 +169,7 @@ If you wish to keep the default values ​​of ImageBuilder, do not call the Se
 
 ## SvgBuilder
 
+```C#
+await map!.Media.SvgBuilder("<polygon  style='fill-opacity:0.42;stroke:red;stroke-width:2' points='20,20 40,30 50,10 60,'/>").AddAsync();
+```
 
