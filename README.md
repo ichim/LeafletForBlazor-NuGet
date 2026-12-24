@@ -297,12 +297,33 @@ The `content` parameter of the Tooltip element (Files and Objects JSON "appearan
 
 ## 5. Working with Media
 
-Media is a Map class that allows you to add media files to the map.
+Media is a Map class that allows you to [add/remove](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/WASM/Media/README.md#media) media files to the map.
+
+ **C# - Example of adding an image to the map**
 
 ```C#
 await map!.Media.ImageBuilder("http://....jpg").AddAsync();
 ```
-[more about Media](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Media#media)
+
+[more about ImageBuilder](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/WASM/Media/README.md#imagebuilder)
+
+ **C# - Example of adding a video to the map**
+
+```C#
+await map!.Media.VideoBuilder("http://....mp4").AddAsync();
+```
+
+[more about VideoBuilder](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/WASM/Media/README.md#videobuilder)
+
+
+ **C# - Example of adding a SVG to the map**
+
+```C#
+await map!.Media.SvgBuilder("<polygon  style='fill-opacity:0.42;stroke:red;stroke-width:2' points='20,20 40,30 50,10 60,'/>").AddAsync();
+```
+
+[more about SvgBuilder](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/WASM/Media/README.md#svgbuilder)
+
 
 # 📊 Dashboard
 
