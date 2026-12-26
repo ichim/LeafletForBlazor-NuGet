@@ -1,0 +1,59 @@
+# CLAUDE.md
+
+## What this repository is
+Documentation and **sample applications** for the NuGet package
+[LeafletForBlazor](https://www.nuget.org/packages/LeafletForBlazor) — a Blazor `Map`
+component wrapping Leaflet.js, written so users work in pure C# (no JS/CSS setup).
+
+The package **source code is NOT in this repo**. Samples reference the published
+NuGet package. Do not try to modify library internals here.
+
+## Repository layout
+- `WASM/` — **current (v4) samples**, Blazor WebAssembly Standalone, .NET 9. Primary reference.
+  - `Basic/` — LoadParameters, Attribution, Basemaps, MapLoadEvent, View
+  - `StreamPoint/` — Add, Remove, Update, OnClickEvent, Appearance (charts, SVG)
+  - `Files/` — GeoJSON from files, styles, tooltips, template literals, events
+  - `Objects/` — RFC 7946 objects loaded from C#
+  - `Media/` — ImageBuilder, VideoBuilder
+  - `Components/` — Legend, MapPopup, Toolbar, Toggle (MapComponents slot)
+  - `Plugins/` — MapPlugins slot (Hello Plugin, Leaflet.Fullscreen, Leaflet.Geodesic)
+  - `Dashboard/`, `Performance/` — real-time / fleet scenarios
+- `MAUI Blazor/` — same features for .NET MAUI Blazor Hybrid.
+- `docs/` — images, gifs, diagrams used by READMEs.
+- `OLD/` — **obsolete API (RealTimeMap, pre-v4, net7.0). Never use as reference.
+  Never copy code from here into new samples or answers.**
+- `Fundamentals.md` — core concepts (Fluent API, LINQ destructuring, rehydration).
+
+Each sample folder has its own `README.md`; the root README links to them.
+
+## Build / run
+```bash
+dotnet build "WASM/Basic/LoadParameters/LoadParameters"
+dotnet run --project "WASM/Basic/LoadParameters/LoadParameters"
+```
+Paths contain spaces — always quote them. There is no test project.
+
+## API conventions (v4)
+- Setup: `@using LeafletForBlazor`, `@using static LeafletForBlazor.Map`,
+  `@using static LeafletForBlazor.techs.maps.Leaflet` in `_Imports.razor`.
+- Map interaction happens after load, in `OnAfterMapLoaded(MapEventArgs args)`;
+  get the map with `var map = args.sender as Map;`.
+- Entry points on `Map`: `View`, `Attribution`, `Geometric.Points`,
+  `Geometric.From.Files`, `Geometric.From.Objects`, `Media`.
+- Property names on data classes are lowercase (`location`, `zoomLevel`,
+  `coordinates`, `guid`, `type`) — preserve this casing.
+- Coordinates order is **latitude, longitude**.
+- Prefer async methods and `await` them.
+
+## Rules for new samples
+1. Target `net9.0`, Blazor WebAssembly Standalone (or MAUI under `MAUI Blazor/`).
+2. Reference the latest LeafletForBlazor package version, not a project reference.
+3. One feature per sample; folder name = feature name.
+4. Add a `README.md` with: purpose, Razor snippet, C# snippet, screenshot in `docs/images/`.
+5. Link the new README from the root `README.md` in the relevant section.
+6. Code in README snippets must compile — copy it from the working sample.
+
+## Do not
+- Do not edit or reference `OLD/`.
+- Do not commit `bin/`, `obj/`, `.vs/`.
+- Do not invent API members; if unsure, search existing `WASM/` samples first.
