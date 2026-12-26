@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\buildMultiTargeting\AddMapToBlazorPage.props" />
-</Project>
