@@ -288,3 +288,22 @@ Parameters `map` and `L` are passed to the customized component via the MapPlugi
            </MapPlugins>
 ```
 [more about Plugins](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/MAUI%20Blazor/Plugins#-map-plugins)
+
+# Working with Media
+
+Media is a Map class that allows you to add media files to the map.
+
+ **C# - Example of adding an image to the map**
+
+```C#
+await map!.Media.ImageBuilder("http://....jpg").AddAsync();
+```
+
+[more about ImageBuilder](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/MAUI%20Blazor/Media#imagebuilder)
+
+ **C# - Example of adding a video to the map**
+
+```C#
+await map!.Media.VideoBuilder("http://....mp4").AddAsync();
+```
+[more about VideoBuilder](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/MAUI%20Blazor/Media#videobuilder)
