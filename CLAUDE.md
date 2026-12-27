@@ -42,16 +42,17 @@ Paths contain spaces — always quote them. There is no test project.
   `Geometric.From.Files`, `Geometric.From.Objects`, `Media`.
 - Property names on data classes are lowercase (`location`, `zoomLevel`,
   `coordinates`, `guid`, `type`) — preserve this casing.
-- Coordinates order is **latitude, longitude**.
-- Prefer async methods and `await` them.
+- LeafletForBlazor API coordinates generally use latitude, longitude. GeoJSON coordinates follow RFC 7946: longitude, latitude. Never interchange these conventions..
+- Use asynchronous API methods when available and appropriate. Always await methods returning Task or ValueTask unless intentionally implementing fire-and-forget behavior..
 
 ## Rules for new samples
 1. Target `net9.0`, Blazor WebAssembly Standalone (or MAUI under `MAUI Blazor/`).
-2. Reference the latest LeafletForBlazor package version, not a project reference.
+2. Preserve the existing NuGet package version when modifying samples. For new samples, use the latest stable version compatible with the target framework..
 3. One feature per sample; folder name = feature name.
 4. Add a `README.md` with: purpose, Razor snippet, C# snippet, screenshot in `docs/images/`.
 5. Link the new README from the root `README.md` in the relevant section.
 6. Code in README snippets must compile — copy it from the working sample.
+7. After modifying a sample, run dotnet build for the affected project. Do not claim compilation success unless the build actually succeeds. If compilation cannot be performed, explicitly report that limitation.
 
 ## Do not
 - Do not edit or reference `OLD/`.
