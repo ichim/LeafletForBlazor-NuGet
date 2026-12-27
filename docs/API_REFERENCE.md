@@ -22,6 +22,10 @@ It is intended for developers and AI coding assistants.
 3. This API reference
 4. Fundamentals.md
 
+# Start
+
+[Project setup and directives](https://github.com/ichim/LeafletForBlazor-NuGet#-1-project-setup)
+
 # Map initialization
 
 [Map](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main#%EF%B8%8F-2-default-map-configuration), 
