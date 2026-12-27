@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 ## What this repository is
 Documentation and **sample applications** for the NuGet package
@@ -58,3 +58,19 @@ Paths contain spaces — always quote them. There is no test project.
 - Do not edit or reference `OLD/`.
 - Do not commit `bin/`, `obj/`, `.vs/`.
 - Do not invent API members; if unsure, search existing `WASM/` samples first.
+
+## Documentation and API verification
+
+When generating or modifying LeafletForBlazor code:
+
+1. Use current v4 samples under `WASM/` as the primary reference.
+2. Consult the README.md associated with the relevant feature.
+3. Use `Fundamentals.md` for architectural concepts.
+4. Never infer API members solely from naming conventions.
+5. Preserve exact method names, parameter types, and casing.
+6. Verify generated code against the installed NuGet package.
+7. Build modified projects before reporting success.
+8. Never use obsolete APIs from `OLD/`.
+9. For GeoJSON, follow RFC 7946 coordinate ordering:
+   longitude, latitude.
+10. Report any uncertainty or documentation inconsistency.
