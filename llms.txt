@@ -19,7 +19,7 @@ Add to `_Imports.razor`:
 ## Minimal example
 
 ```razor
-<Map workingWithBootstrap="true" height="100vh" width="100vw"/>
+<Map workingWithBootstrap="true" height="100vh" width="100vw" OnAfterMapLoaded="@OnAfterMapLoaded" />
 ```
 ```C#
 @code{
@@ -46,9 +46,20 @@ LoadParameters loadParameters = new LoadParameters()
               {
                   title = "Topo",
                   url = "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
-              }
+              },
+			  new BasemapLayer()
+              {
+                  title = "EsriImagery",
+                  url = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              },
           }
 };
+private Task OnAfterMapLoaded(MapEventArgs args)
+{
+	var map = args.sender as Map;  //allows access to the Map object
+	
+	return Task.CompletedTask;
+}
 }
 ```
 
