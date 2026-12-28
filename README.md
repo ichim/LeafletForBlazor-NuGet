@@ -391,6 +391,46 @@ In the repo, you will find a [VS Project(s)](https://github.com/ichim/LeafletFor
 # 🤖 AI-Ready Development
 
 This project includes dedicated instructions for AI agents in AGENTS.md. If you use an AI assistant to write code, ensure that your agent uses this file for architecture and conventions.
+
+## Using AI assistants
+
+This project includes dedicated instructions for AI agents. Use them so the generated code follows the current v4 API and the project conventions.
+
+| File        | Purpose                                                          |
+| :---------- | :--------------------------------------------------------------- |
+| `AGENTS.md` | Architecture, conventions and rules for coding agents            |
+| `CLAUDE.md` | Same instructions, loaded automatically by Claude Code           |
+| `llms.txt`  | Short summary of the LeafletForBlazor API, for chat assistants   |
+
+### Option 1: Coding agents (Claude Code, GitHub Copilot, Cursor, Codex)
+
+Agents that work inside your project pick up these files automatically:
+
+- **Claude Code** reads `CLAUDE.md` from the repository root.
+- **Codex, Cursor, Copilot** and other tools that support the standard read `AGENTS.md`.
+
+If you use LeafletForBlazor in **your own project**, copy the relevant sections from `AGENTS.md` into your project's `AGENTS.md` / `CLAUDE.md`, or add a line like:
+
+```text
+When working with LeafletForBlazor, follow the conventions in:
+https://raw.githubusercontent.com/ichim/LeafletForBlazor-NuGet/main/AGENTS.md
+```
+
+### Option 2: Chat assistants (Claude, ChatGPT, Gemini)
+
+Chat assistants do not see this repository. Before asking for code:
+
+1. Open [`llms.txt`](llms.txt) (or `AGENTS.md`) and copy its content.
+2. Paste it at the start of the conversation, or add it to a Claude Project / Custom GPT as knowledge.
+3. Then ask your question, for example:
+   > Using the LeafletForBlazor v4 API described above, create a map with a marker and a popup.
+
+### Tips
+
+- Always mention **LeafletForBlazor v4**. Older examples (v3) use a different API.
+- If the generated code doesn't compile, paste the error together with `llms.txt` and ask for a fix.
+- Check the [samples](./) in this repository for working reference code.
+
  _____________
 
 
