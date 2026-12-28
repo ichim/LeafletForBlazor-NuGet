@@ -4,6 +4,19 @@ The Attribution class provides the methods needed to interact with the map's att
 
 <img width="605" height="77" alt="image" src="https://github.com/user-attachments/assets/7906f4a9-abfc-4c94-a2f6-6b0df4bc2bf5" />
 
+The following examples are based on:
+
+```Razor
+<Map @ref=map height="100vh" width="100vw"/>
+```
+
+```C#
+@code {
+    Map? map;
+}
+```
+
+Where `map` is a reference to the `Map` component.
 
 ## Remove
 
