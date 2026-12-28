@@ -30,7 +30,7 @@ The loadParameter parameter of the Map component allows you to configure the map
 
  - 📍 ``Location`` of the center of the displayed map (View of Map):
 ```Razor
-<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+<Map loadParameters="@loadParameters" height="100vh" width="100vw" workingWithBootstrap="true"/>
 ```
 ```C#
       	LoadParameters loadParameters = new LoadParameters()
@@ -44,7 +44,7 @@ The loadParameter parameter of the Map component allows you to configure the map
 ```
 - 🔍 ``Zoom Level``
 ```Razor
-<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+<Map loadParameters="@loadParameters" height="100vh" width="100vw" workingWithBootstrap="true"/>
 ```
 ```C#
 	   LoadParameters loadParameters = new LoadParameters()
@@ -59,7 +59,7 @@ The loadParameter parameter of the Map component allows you to configure the map
 ```
 - 🎛️ Configuring ``map controls``
 ```Razor
-<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+<Map loadParameters="@loadParameters" height="100vh" width="100vw" workingWithBootstrap="true"/>
 ```
 ```C#
 	  LoadParameters loadParameters = new LoadParameters()
@@ -78,7 +78,7 @@ The loadParameter parameter of the Map component allows you to configure the map
 
 - ℹ️ `Attribution`. Management of map attributes:
 ```Razor
-<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+<Map loadParameters="@loadParameters" height="100vh" width="100vw" workingWithBootstrap="true"/>
 ```
 ```C#
       LoadParameters loadParameters = new LoadParameters()
@@ -90,7 +90,7 @@ The loadParameter parameter of the Map component allows you to configure the map
 
 - Settings `Basemap` Layers
 ```Razor
-<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+<Map loadParameters="@loadParameters" height="100vh" width="100vw" workingWithBootstrap="true"/>
 ```
 ```C#
     LoadParameters loadParameters = new LoadParameters()
