@@ -1,3 +1,28 @@
+# 🗺️ Map component
+
+1. Add Map to the blazor page
+```Razor
+<Map height="100vh" width="100vw"/>
+```
+2. Working with map bootstrap
+
+```Razor
+<Map workingWithBootstrap="true" height="100vh" width="100vw"/>
+```
+3. Working with map reference
+
+```Razor
+<Map @ref=map height="100vh" width="100vw"/>
+```
+
+```C#
+@code {
+    Map? map;
+}
+```
+
+
+
 # 🧭 Map configuration
 
 
