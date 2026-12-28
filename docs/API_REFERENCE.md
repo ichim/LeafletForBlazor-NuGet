@@ -28,7 +28,7 @@ It is intended for developers and AI coding assistants.
 
 # Map initialization
 
-[Map](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main#%EF%B8%8F-2-default-map-configuration), 
+[Map](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/WASM/Basic/README.md#%EF%B8%8F-map-component), 
 [LoadParameters](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Basic#-map-configuration), 
 [Map Post-load logic](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main#-map-post-load-logic)
 
