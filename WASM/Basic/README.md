@@ -29,7 +29,9 @@
 The loadParameter parameter of the Map component allows you to configure the map at initialization. The initialization parameters are:
 
  - 📍 ``Location`` of the center of the displayed map (View of Map):
-
+```Razor
+<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+```
 ```C#
       	LoadParameters loadParameters = new LoadParameters()
 	    {
@@ -41,6 +43,9 @@ The loadParameter parameter of the Map component allows you to configure the map
 	    };
 ```
 - 🔍 ``Zoom Level``
+```Razor
+<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+```
 ```C#
 	   LoadParameters loadParameters = new LoadParameters()
 	   {
@@ -53,6 +58,9 @@ The loadParameter parameter of the Map component allows you to configure the map
 	   };
 ```
 - 🎛️ Configuring ``map controls``
+```Razor
+<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+```
 ```C#
 	  LoadParameters loadParameters = new LoadParameters()
 	  {
@@ -69,6 +77,9 @@ The loadParameter parameter of the Map component allows you to configure the map
 ```    
 
 - ℹ️ `Attribution`. Management of map attributes:
+```Razor
+<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+```
 ```C#
       LoadParameters loadParameters = new LoadParameters()
       {
@@ -78,7 +89,9 @@ The loadParameter parameter of the Map component allows you to configure the map
 [more about Attribution](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Basic/Attribution#%E2%84%B9%EF%B8%8F-attribution)
 
 - Settings `Basemap` Layers
-
+```Razor
+<Map loadParameters="@loadParameters" height="100vh" width="100vw"/>
+```
 ```C#
     LoadParameters loadParameters = new LoadParameters()
     {
