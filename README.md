@@ -67,6 +67,8 @@ To do this, add the following directives to the `_Imports.razor` file
         <Map height="100vh" width="100vw"/>
 ```
 
+[more about Map component](https://github.com/ichim/LeafletForBlazor-NuGet/tree/main/WASM/Basic#%EF%B8%8F-map-component)
+
 ## 🗺️ 2. Default Map configuration
 
 Use the `loadParameters` property to set the initial map view:
