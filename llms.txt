@@ -1,0 +1,71 @@
+# LeafletForBlazor
+
+> Blazor component library (NuGet package) for interactive Leaflet maps in Blazor Server and Blazor WebAssembly. Current version: v4. Do not use v3 (legacy) API patterns.
+
+## Installation
+
+```bash
+dotnet add package LeafletForBlazor
+```
+
+Add to `_Imports.razor`:
+
+```razor
+@using LeafletForBlazor                             //working with package classes
+@using static LeafletForBlazor.Map                  //working with Map class
+@using static LeafletForBlazor.techs.maps.Leaflet   //working with Leaflet API
+```
+
+## Minimal example
+
+```razor
+<Map workingWithBootstrap="true" height="100vh" width="100vw"/>
+```
+```C#
+@code{
+LoadParameters loadParameters = new LoadParameters()
+{
+	location = new Location() // Center of the Map View
+	{
+		latitude = 44.4435381,
+		longitude = 26.0945783,
+	},
+	zoomLevel = 10,
+	mapControls = new MapControls()
+	{
+		layerList = new LayerList() { position = Position.topRight },
+		scaleBar = new ScaleBar()
+		{
+			position = Position.bottomRight,
+			unitOfScaleBar = UnitOfScaleBar.metric
+		},
+	},
+	basemapLayers = new List<BasemapLayer>()
+        {
+              new BasemapLayer()
+              {
+                  title = "Topo",
+                  url = "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
+              }
+          }
+};
+}
+```
+
+## Key concepts
+
+- Map component: <main component name and its key parameters>
+- Markers / points: <how to add, update, remove>
+- Shapes: <polylines, polygons, circles>
+- Events: <click, move, etc.>
+
+## Rules for AI
+
+- Always use the v4 API.
+- Legacy v2 code exists only under the `legacy-v2` tag; never use it.
+- Only use members documented here or in the samples.
+
+## Links
+
+- [Samples](https://github.com/ichim/LeafletForBlazor-NuGet)
+- [AGENTS.md](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/AGENTS.md)
