@@ -19,7 +19,7 @@ NuGet package. Do not try to modify library internals here.
   - `Plugins/` — MapPlugins slot (Hello Plugin, Leaflet.Fullscreen, Leaflet.Geodesic)
   - `Dashboard/`, `Performance/` — real-time / fleet scenarios
 - `MAUI Blazor/` — same features for .NET MAUI Blazor Hybrid.
-- `docs/` — images, gifs, diagrams used by READMEs.
+- `docs/` — images, gifs, diagrams used by READMEs and API_REFERENCE.md.
 - `OLD/` — **obsolete API (RealTimeMap, pre-v4, net7.0). Never use as reference.
   Never copy code from here into new samples or answers.**
 - `Fundamentals.md` — core concepts (Fluent API, LINQ destructuring, rehydration).
