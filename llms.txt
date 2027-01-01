@@ -166,7 +166,56 @@ public class Properties
 }
 ```
 
-- **Media**
+- **Media** – images, videos and SVG overlays via `map.Media.ImageBuilder(...)`, `map.Media.VideoBuilder(...)` and `map.Media.SvgBuilder(...)`.
+
+Rules:
+- `AddAsync()` returns the key of the added item. Without `WithKey`, keys are auto-generated (0, 1, 2, ...).
+- With `WithKey(n)` you choose the key yourself. Use values that cannot collide with auto-generated keys (e.g. 100+), and a different key for each item.
+- Without `Within(...)`, the item is placed within the current map bounds.
+- `Within(lat1, lng1, lat2, lng2)` – two opposite corners, Leaflet order (lat, lng).
+- Same rule as for Shapes: on map load use `args.sender`; from buttons use the `@ref` field with a `null` check.
+
+```razor
+<Map @ref="map" OnAfterMapLoaded="OnAfterMapLoaded" />
+
+<button @onclick="AddVideo">Add video</button>
+
+@code {
+    private Map? map;
+    private const string ImageUrl = "https://example.com/yourImage.jpg";
+    private const string VideoUrl = "https://example.com/yourVideo.mp4";
+    private const int ImageKey = 100; // user-defined key, unique per item
+    private const int VideoKey = 200;
+
+    // MAP EVENT: add an image when the map is ready
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        if (args.sender is not Map loadedMap) return;
+
+        // Choose ONE of the variants below (they are alternatives, not steps):
+
+        // a) current map bounds, auto-generated key
+        int autoKey = await loadedMap.Media.ImageBuilder(ImageUrl).AddAsync();
+
+        // b) explicit bounds (lat1, lng1, lat2, lng2)
+        // int boundedKey = await loadedMap.Media.ImageBuilder(ImageUrl)
+        //     .Within(44.4852, 26.0222, 44.3728, 26.1818).AddAsync();
+
+        // c) user-defined key (returns ImageKey)
+        // int userKey = await loadedMap.Media.ImageBuilder(ImageUrl).WithKey(ImageKey).AddAsync();
+    }
+
+    // BUTTON: add a video – VideoBuilder has the same options as ImageBuilder
+    private async Task AddVideo()
+    {
+        if (map is null) return;
+        int videoKey = await map.Media.VideoBuilder(VideoUrl)
+            .Within(44.4852, 26.0222, 44.3726, 26.1818)
+            .WithKey(VideoKey)
+            .AddAsync();
+    }
+}
+```
 
 ## Events
 
@@ -190,7 +239,7 @@ private Task OnAfterMapLoaded(MapEventArgs args)
     // GeoJSON feature clicked
     map.Geometric.From.Files.OnClick += (sender, e) =>
     {
-        Console.WriteLine($"Clicked layer: {e.layerId}");
+        Console.WriteLine($"StreamPoint location: {e.geoid.xy[0]}/{e.geoid.xy[1]}");
     };
 
     // StreamPoint clicked
