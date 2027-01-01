@@ -13,6 +13,7 @@ The ``map.Geometric.From.Objects`` class allows you to work with data from objec
  ```C#
      private async Task OnAfterMapLoaded(MapEventArgs args)
     {
+    var map = args.sender as Map;
         int primaryKey = 0; 
         var objects = new List<object>
         {
