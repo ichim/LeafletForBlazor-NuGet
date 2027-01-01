@@ -1,6 +1,6 @@
 # LeafletForBlazor
 
-> Blazor component library (NuGet package) for interactive Leaflet maps in Blazor Server and Blazor WebAssembly. Current version: v4. Do not use v3 (legacy) API patterns.
+> Blazor component library (NuGet package) for interactive Leaflet maps in Blazor Server and Blazor WebAssembly. Current version: v4. Never use legacy v3 API patterns.
 
 ## Installation
 
@@ -11,52 +11,103 @@ dotnet add package LeafletForBlazor
 Add to `_Imports.razor`:
 
 ```razor
-@using LeafletForBlazor                             //working with package classes
-@using static LeafletForBlazor.Map                  //working with Map class
-@using static LeafletForBlazor.techs.maps.Leaflet   //working with Leaflet API
+@* package classes *@
+@using LeafletForBlazor
+@* Map class members *@
+@using static LeafletForBlazor.Map
+@* Leaflet API *@
+@using static LeafletForBlazor.techs.maps.Leaflet
 ```
 
 ## Minimal example
 
+```razor
+@* Pages/MapPage.razor *@
 @page "/"
 
-@* Pages/MapPage.razor *@
 <Map workingWithBootstrap="true" height="100vh" width="100vw"
      loadParameters="@loadParameters"
      OnAfterMapLoaded="@OnAfterMapLoaded" />
 
 @code {
-    LoadParameters loadParameters = new LoadParameters()
+    private LoadParameters loadParameters = new LoadParameters()
     {
         location = new Location() // center of the map view
         {
-            latitude = 50.645256697996125, 
-            longitude = 5.573661458782897,
+            latitude = 50.645256697996125,
+            longitude = 5.573661458782897
         },
         zoomLevel = 12
     };
+
     private Task OnAfterMapLoaded(MapEventArgs args)
     {
         var map = args.sender as Map; // access to the Map object
         return Task.CompletedTask;
     }
 }
-
+```
 
 ## Key concepts
 
-- Map component: Map with key parameters:height,width,loadParameters,workingWithBootstrap,OnAfterMapLoaded (map post-load logic)
-- Markers / StreamPoint class: await map!.Geometric.Points.Add(new List<StreamPoint>(){}); await map.Geometric.Points.Update(new List<StreamPoint>(){});await map.Geometric.Points.Remove(new List<string>(){"00000000-0000..."});
-- Shapes: <polylines, polygons, circles>
-- Events: <click, move, etc.>
+- **Map component** – key parameters: `height`, `width`, `loadParameters`, `workingWithBootstrap`, `OnAfterMapLoaded`.
+- **The Map object** is available only after load, via `args.sender as Map` inside `OnAfterMapLoaded`. All map operations and event subscriptions go there.
+- **Markers (StreamPoint)** – managed through `map.Geometric.Points`:
+
+```csharp
+await map.Geometric.Points.Add(new List<StreamPoint>() { /* points */ });
+await map.Geometric.Points.Update(new List<StreamPoint>() { /* points with existing ids */ });
+await map.Geometric.Points.Remove(new List<string>() { "<StreamPoint id>" });
+```
+
+- **Shapes** – GeoJSON files (RFC 7946) and programmatic RFC 7946-compatible objects, via `map.Geometric.From.Files`.
+
+## Events
+
+All subscriptions are made inside `OnAfterMapLoaded`:
+
+```csharp
+private Task OnAfterMapLoaded(MapEventArgs args)
+{
+    var map = args.sender as Map;
+    if (map is null) return Task.CompletedTask;
+
+    Console.WriteLine($"Map loaded. Height: {map.height}, Width: {map.width}");
+    Console.WriteLine($"Center lat: {args.centerOfView.latitude}, long: {args.centerOfView.longitude}");
+
+    // GeoJSON file loaded
+    map.Geometric.From.Files.OnAfterFetchAsync += (sender, e) =>
+    {
+        Console.WriteLine($"File loaded: {e.layerId}");
+    };
+
+    // GeoJSON feature clicked
+    map.Geometric.From.Files.OnClick += (sender, e) =>
+    {
+        Console.WriteLine($"Clicked layer: {e.layerId}");
+    };
+
+    // StreamPoint clicked
+    map.Geometric.Points.OnClick += (object? sender, StreamPointEventArgs e) =>
+    {
+        Console.WriteLine($"Clicked points count: {e.points.Count()}");
+    };
+
+    return Task.CompletedTask;
+}
+```
+
+For the full list of events, see the samples.
 
 ## Rules for AI
 
 - Always use the v4 API.
-- Legacy v2 code exists only under the `legacy-v2` tag; never use it.
-- Only use members documented here or in the samples.
+- There is no v3. Versions before v4 (v2 and older) are legacy.
+- Legacy v2 code exists only under the `legacy-v2` git tag; never use it.
+- Use only members documented here or in the samples; do not invent properties or methods.
+- Access the Map object only through `OnAfterMapLoaded`.
 
 ## Links
 
-- [Samples](https://github.com/ichim/LeafletForBlazor-NuGet)
-- [AGENTS.md](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/AGENTS.md)
+- [Samples](https://github.com/ichim/LeafletForBlazor-NuGet): v4 sample projects for Blazor Server and WebAssembly
+- [AGENTS.md](https://github.com/ichim/LeafletForBlazor-NuGet/blob/main/AGENTS.md): conventions for AI coding agents
