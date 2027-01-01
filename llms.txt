@@ -51,16 +51,122 @@ Add to `_Imports.razor`:
 ## Key concepts
 
 - **Map component** – key parameters: `height`, `width`, `loadParameters`, `workingWithBootstrap`, `OnAfterMapLoaded`.
+1. Add Map component
+```Razor
+<Map height="100vh" width="100vw"/>
+```
+2. Working with Map bootstrap
+```Razor
+<Map workingWithBootstrap="true" height="100vh" width="100vw"/>
+```
+3. Working with map reference
+```Razor
+<Map @ref=map height="100vh" width="100vw"/>
+```
+```C#
+@code {
+    Map? map;
+}
+```
 - **The Map object** is available only after load, via `args.sender as Map` inside `OnAfterMapLoaded`. All map operations and event subscriptions go there.
 - **Markers (StreamPoint)** – managed through `map.Geometric.Points`:
 
 ```csharp
+private Task OnAfterMapLoaded(MapEventArgs args)
+{
+var map = args.sender as Map; //it is the @ref=map reference from <Map @ref=map/>
 await map.Geometric.Points.Add(new List<StreamPoint>() { /* points */ });
 await map.Geometric.Points.Update(new List<StreamPoint>() { /* points with existing ids */ });
 await map.Geometric.Points.Remove(new List<string>() { "<StreamPoint id>" });
+}
 ```
 
-- **Shapes** – GeoJSON files (RFC 7946) and programmatic RFC 7946-compatible objects, via `map.Geometric.From.Files`.
+- **Shapes** – GeoJSON files (RFC 7946) and programmatic RFC 7946-compatible objects, via `map.Geometric.From.Files` and `map.Geometric.From.Objects`.
+
+Where to call the map API:
+- **On map load** → inside `OnAfterMapLoaded`, use the map from `args.sender`.
+- **On user actions (buttons, etc.)** → use the `@ref` field `map`, always with a `null` check.
+- **Never** call `map.Geometric...` in `OnInitialized(Async)` or `OnAfterRender(Async)` – the map is not loaded yet.
+
+```razor
+<Map @ref="map" OnAfterMapLoaded="OnAfterMapLoaded" />
+
+<button @onclick="ClearFiles">Clear files</button>
+<button @onclick="LoadObjects">Load objects</button>
+<button @onclick="RemoveObjects">Remove objects</button>
+
+@code {
+    private Map? map;
+    private const string DataUrl = "https://example.com/data.json";
+    private const int PrimaryKey = 1; // unique integer key for a loaded object set
+
+    // MAP EVENT: runs once the map is ready
+    private async Task OnAfterMapLoaded(MapEventArgs args)
+    {
+        if (args.sender is not Map loadedMap) return;
+        // Always call StopFetchingAsync before starting a new FetchAsync
+        await loadedMap.Geometric.From.Files.StopFetchingAsync();
+        await loadedMap.Geometric.From.Files.FetchAsync(new List<string> { DataUrl }, PoolingDelay.Short);
+    }
+
+    // BUTTON: clear file content
+    private async Task ClearFiles()
+    {
+        if (map is null) return;
+        await map.Geometric.From.Files.ClearAsync(); // all files
+        // or one file – Url must match exactly the URL passed to FetchAsync:
+        // await map.Geometric.From.Files.Where(file => file.Url == DataUrl).ClearAsync();
+    }
+
+    // BUTTON: load user-defined objects
+    private async Task LoadObjects()
+    {
+        if (map is null) return;
+        var objects = new List<object>
+        {
+            new Feature
+            {
+                geometry = new Geometry { coordinates = new List<double> { 26.098368, 44.4468244 } }, // lon, lat
+                properties = new Properties { name = "Beautiful Memories Store" }
+            }
+        };
+        await map.Geometric.From.Objects.LoadAsync(objects).WithKey(PrimaryKey);
+    }
+
+    // BUTTON: remove objects by key
+    private async Task RemoveObjects()
+    {
+        if (map is null) return;
+        await map.Geometric.From.Objects.RemoveAsync().WithKey(PrimaryKey);
+    }
+}
+```
+
+The object classes are plain user-defined classes (put them in a separate `.cs` file, not inside the component).
+Property names are lowercase on purpose – they must match the RFC 7946 GeoJSON keys exactly.
+
+```csharp
+public class Feature
+{
+    public string type { get; set; } = "Feature";
+    public Geometry geometry { get; set; } = new();
+    public Properties properties { get; set; } = new();
+}
+
+public class Geometry
+{
+    public string type { get; set; } = "Point";
+    // Point only: [longitude, latitude] – RFC 7946 order, NOT Leaflet's lat/lng
+    public List<double> coordinates { get; set; } = new();
+}
+
+public class Properties
+{
+    public string name { get; set; } = "";
+}
+```
+
+- **Media**
 
 ## Events
 
