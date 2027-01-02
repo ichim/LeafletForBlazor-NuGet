@@ -82,11 +82,15 @@ await map.Geometric.Points.Remove(new List<string>() { "<StreamPoint id>" });
 ```
 
 - **Shapes** – GeoJSON files (RFC 7946) and programmatic RFC 7946-compatible objects, via `map.Geometric.From.Files` and `map.Geometric.From.Objects`.
-
+Rules: 
+- `map.Geometric.From.Files` is NOT available in .NET MAUI projects.
 Where to call the map API:
 - **On map load** → inside `OnAfterMapLoaded`, use the map from `args.sender`.
 - **On user actions (buttons, etc.)** → use the `@ref` field `map`, always with a `null` check.
 - **Never** call `map.Geometric...` in `OnInitialized(Async)` or `OnAfterRender(Async)` – the map is not loaded yet.
+- `PoolingDelay` (the name is intentional; it means *polling*) = how often the file is re-checked and the map updated on changes: `None` (once), `Short` (5 s), `Medium` (30 s), `Long` (60 s), `VeryLong` (120 s).
+- With any option other than `PoolingDelay.None`, call `StopFetchingAsync()` before a new `FetchAsync()`.
+- The browser cache is bypassed by default. If a browser still returns stale data, set `Files.forceCacheIgnore = true;` before `FetchAsync` (lowercase name is intentional).
 
 ```razor
 <Map @ref="map" OnAfterMapLoaded="OnAfterMapLoaded" />
@@ -104,10 +108,11 @@ Where to call the map API:
     private async Task OnAfterMapLoaded(MapEventArgs args)
     {
         if (args.sender is not Map loadedMap) return;
-        // Always call StopFetchingAsync before starting a new FetchAsync
+        // loadedMap.Geometric.From.Files.forceCacheIgnore = true; // only if needed
         await loadedMap.Geometric.From.Files.StopFetchingAsync();
         await loadedMap.Geometric.From.Files.FetchAsync(new List<string> { DataUrl }, PoolingDelay.Short);
-    }
+
+	}
 
     // BUTTON: clear file content
     private async Task ClearFiles()
@@ -166,52 +171,82 @@ public class Properties
 }
 ```
 
-- **Media** – images, videos and SVG overlays via `map.Media.ImageBuilder(...)`, `map.Media.VideoBuilder(...)` and `map.Media.SvgBuilder(...)`.
+- **Media** – images, videos and SVG overlays via `map.Media.ImageBuilder(url)`, `map.Media.VideoBuilder(url)` and `map.Media.SvgBuilder(svgMarkup)`.
 
 Rules:
-- `AddAsync()` returns the key of the added item. Without `WithKey`, keys are auto-generated (0, 1, 2, ...).
-- With `WithKey(n)` you choose the key yourself. Use values that cannot collide with auto-generated keys (e.g. 100+), and a different key for each item.
-- Without `Within(...)`, the item is placed within the current map bounds.
-- `Within(lat1, lng1, lat2, lng2)` – two opposite corners, Leaflet order (lat, lng).
-- Same rule as for Shapes: on map load use `args.sender`; from buttons use the `@ref` field with a `null` check.
+- `AddAsync()` returns the item key. Without `WithKey`, keys are auto-generated (0, 1, 2, ...). With `WithKey(n)`, use unique values that cannot collide (e.g. 100+).
+- Without `Within(...)`, the item fills the current map bounds. `Within(lat1, lng1, lat2, lng2)` = two opposite corners, Leaflet order (lat, lng).
+- `Within`, `WithKey` and `Settings` can be chained in any combination before `AddAsync()`.
+- `SvgBuilder` takes SVG **markup**, not a URL: either inner content only (wrapped automatically in a 100×100 `<svg>`) or a full `<svg ...>` element with explicit `width`/`height`. Element ids (e.g. gradients) must be unique per SVG added.
+- Settings classes live in `LeafletForBlazor.techs.core.Media` (add `@using` in `_Imports.razor`). Property names are lowercase on purpose.
+- `pane` uses the `MapPane` enum: `tilePane`, `overlayPane`, `shadowPane`, `markerPane`, `tooltipPane`, `popupPane`.
+
+| Setting | Image | Video | Svg | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| opacity | ? | 0.8 | 0.8 | 0 = transparent, 1 = opaque |
+| alt | "Image name" | "" | ? | accessibility text |
+| crossOrigin | true | true | true | allow cross-origin |
+| errorOverlayUrl | "" | – | – | fallback image URL |
+| zIndex | 1 | 1 | 1 | stacking order |
+| className | "custom-overlay" | "custom-overlay" | "" | CSS class on the element |
+| interactive | true | true | **false** | responds to mouse/touch |
+| bubblingMouseEvents | true | true | – | events propagate to the map |
+| attribution | "&copy; ..." | "&copy; ..." | "&copy; ..." | attribution text |
+| pane | overlayPane | overlayPane | overlayPane | DOM pane (`MapPane`) |
+| autoplay / loop / muted / playsInline | – | true | – | video playback |
 
 ```razor
 <Map @ref="map" OnAfterMapLoaded="OnAfterMapLoaded" />
 
 <button @onclick="AddVideo">Add video</button>
+<button @onclick="AddSvg">Add SVG</button>
 
 @code {
     private Map? map;
     private const string ImageUrl = "https://example.com/yourImage.jpg";
     private const string VideoUrl = "https://example.com/yourVideo.mp4";
-    private const int ImageKey = 100; // user-defined key, unique per item
+    // inner SVG content – wrapped automatically in a 100x100 <svg>
+    private const string SvgMarkup = "<polygon style='fill:orange;fill-opacity:0.42;stroke:red;stroke-width:2' points='20,20 80,20 80,80 20,80' />";
+    // or a full element: "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'>...</svg>"
+    private const int ImageKey = 100;
     private const int VideoKey = 200;
+    private const int SvgKey = 300;
 
-    // MAP EVENT: add an image when the map is ready
+    // MAP EVENT: choose ONE variant (alternatives, not steps)
     private async Task OnAfterMapLoaded(MapEventArgs args)
     {
         if (args.sender is not Map loadedMap) return;
 
-        // Choose ONE of the variants below (they are alternatives, not steps):
-
-        // a) current map bounds, auto-generated key
+        // a) current bounds, auto key
         int autoKey = await loadedMap.Media.ImageBuilder(ImageUrl).AddAsync();
 
-        // b) explicit bounds (lat1, lng1, lat2, lng2)
-        // int boundedKey = await loadedMap.Media.ImageBuilder(ImageUrl)
-        //     .Within(44.4852, 26.0222, 44.3728, 26.1818).AddAsync();
-
-        // c) user-defined key (returns ImageKey)
-        // int userKey = await loadedMap.Media.ImageBuilder(ImageUrl).WithKey(ImageKey).AddAsync();
+        // b) explicit bounds + user key + settings
+        // int imageKey = await loadedMap.Media.ImageBuilder(ImageUrl)
+        //     .Within(44.4852, 26.0222, 44.3728, 26.1818)
+        //     .WithKey(ImageKey)
+        //     .Settings(new ImageSettings { opacity = 0.4, pane = MapPane.tooltipPane })
+        //     .AddAsync();
     }
 
-    // BUTTON: add a video – VideoBuilder has the same options as ImageBuilder
+    // BUTTON: video
     private async Task AddVideo()
     {
         if (map is null) return;
         int videoKey = await map.Media.VideoBuilder(VideoUrl)
             .Within(44.4852, 26.0222, 44.3726, 26.1818)
             .WithKey(VideoKey)
+            .Settings(new VideoSettings { opacity = 0.5, loop = false })
+            .AddAsync();
+    }
+
+    // BUTTON: SVG (markup, not URL)
+    private async Task AddSvg()
+    {
+        if (map is null) return;
+        int svgKey = await map.Media.SvgBuilder(SvgMarkup)
+            .Within(44.4852, 26.0222, 44.3726, 26.1818)
+            .WithKey(SvgKey)
+            .Settings(new SvgSettings { opacity = 0.6, interactive = true })
             .AddAsync();
     }
 }
@@ -219,7 +254,7 @@ Rules:
 
 ## Events
 
-All subscriptions are made inside `OnAfterMapLoaded`:
+All subscriptions are made inside `OnAfterMapLoaded` or after ensuring that the map has been successfully loaded:
 
 ```csharp
 private Task OnAfterMapLoaded(MapEventArgs args)
